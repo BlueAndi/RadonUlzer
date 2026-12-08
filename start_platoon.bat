@@ -4,7 +4,12 @@ setlocal
 rem Change working directory to the directory of the batch script.
 cd /d %~dp0
 
-set WEBOTS_CONTROLLER="%WEBOTS_HOME%\msys64\mingw64\bin\webots-controller.exe"
+rem Webots R2027a and later use the ucrt64 environment, older versions mingw64.
+if exist "%WEBOTS_HOME%\msys64\ucrt64\bin\webots-controller.exe" (
+    set WEBOTS_CONTROLLER="%WEBOTS_HOME%\msys64\ucrt64\bin\webots-controller.exe"
+) else (
+    set WEBOTS_CONTROLLER="%WEBOTS_HOME%\msys64\mingw64\bin\webots-controller.exe"
+)
 set PROGRAM_NAME=program.exe
 
 set CONVOY_LEADER_PIO_ENV_NAME=ConvoyLeaderSim
